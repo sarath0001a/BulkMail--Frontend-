@@ -45,15 +45,20 @@ function App() {
         <button onClick={() => {
           setstatus(true)
           setmsg("")
-          axios.post('http://localhost:4000/sendmail', { msg: msg, emailList: emailList }).then((data) => {
-            if (data.data == true) {
-              alert("email send")
-              setstatus(false)
-            }
-            else {
-              alert("failed")
-            }
-          })
+          axios.post(
+            'https://bulkmail-backend-hytn.onrender.com/sendmail',
+            { msg: msg, emailList: emailList }
+          )
+            .then((data) => {
+
+              if (data.data == true) {
+                alert("email send")
+                setstatus(false)
+              }
+              else {
+                alert("failed")
+              }
+            })
 
         }
         } className="bg-blue-950 mt-2 py-2 px-2 text-white font-medium rounded-md w-fit">{status ? "Sending..." : "send"}</button>
